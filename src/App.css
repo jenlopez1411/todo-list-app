@@ -1,38 +1,154 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+   font-family: "Poppins", Arial, sans-serif;
+   background: linear-gradient(135deg, #f6f1eb, #efe6dc);
+   min-height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.flower-container {
+   position: absolute;
+   width: 100%;
+   height: 100%;
+   top: 0;
+   left: 0;
+   pointer-events: none;
+   overflow: hidden;
+   z-index: 0;
+}
+.container {
+  position: relative;
+   width: 680px;
+   height: 500px;
+   background: #fffaf4;
+   padding: 24px;
+   text-align: center;
+   border-radius: 18px;
+   box-shadow: 0 8px 20px rgba(180, 150, 120, 0.25);
+   z-index: 1;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.task-count {
+   text-align: center;
+   color: #a58b7a;
+   font-size: 14px;
+   margin-bottom: 18px;
+}
+
+.input-area {
+   dislpay: flex;
+   gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #e0cfc2;
+  font-size: 14px;
+  outline: none;
+  background: #fffdf9;
+}
+
+.input-area input:focus {
+  border-color: #c4a38b;
+}
+
+.input-area button {
+  background: #c4a38b;
   color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+input-area button:hover {
+  background: #b38e75;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border: 1px solid #eee2d8;
+  transition: 0.2s;
+}
+
+
+li:hover {
+  background: #faf4ee;
+}
+
+li span {
+   cursor: pointer;
+   color: #4f3b2f;
+   font-family: "Phosphate";
+}
+
+li.done span {
+   text-decoration: line-through;
+   color: #b7a296;
+}
+
+li button {
+   background: none;
+   border: none;
+   font-size: 16px;
+   cursor: pointer;
+   color: #c4a38b;
+}
+
+
+li button:hover {
+  color: #a88836b;
+}
+
+h1 {
+   font-family: "Press Start 2P", cursive;
+   letter-spacing: 0.5px;
+   color: #7a5c48;
+   margin-bottom: 8px;
+   font-size: 36px;
+}
+
+.flower {
+   position: absolute;
+   font-size: 32px;
+   animation: floatFlower 6s ease-in-out infinite;
+   opacity: 0.8;
+}
+
+@keyframes floatFlower {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    transform: translateY(-15px) rotate(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
   }
 }
